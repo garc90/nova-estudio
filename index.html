@@ -163,13 +163,30 @@
   .svc:hover .arrow{opacity:1;transform:none}
 
   /* Clients */
-  .client-strip{display:grid;grid-template-columns:.8fr 1.2fr;gap:58px;align-items:start}
-  .client-intro{position:sticky;top:110px}
+  .client-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:44px}
   .client-intro h2{font-size:clamp(2rem,5vw,3.8rem);line-height:1.03;margin-bottom:22px}
-  .client-intro p{color:var(--ink-dim);font-size:1.02rem;line-height:1.7;max-width:430px}
-  .client-list{display:grid;gap:18px}
-  .client-card{position:relative;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;
-    min-height:220px;padding:34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  .client-intro p{color:var(--ink-dim);font-size:1.02rem;line-height:1.7;max-width:520px}
+  .client-nav{display:flex;align-items:center;gap:14px;flex-shrink:0}
+  .client-count{font-size:.78rem;letter-spacing:.2em;color:var(--muted);min-width:56px;text-align:center}
+  .client-btn{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;
+    color:var(--ink);font-size:1.2rem;display:grid;place-items:center;cursor:none;transition:.3s}
+  .client-btn:hover:not(:disabled){background:var(--ink);color:#090510}
+  .client-btn:disabled{opacity:.3}
+  @media (hover:none){.client-btn{cursor:pointer}}
+  .client-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;
+    padding:8px 0 22px;cursor:grab}
+  .client-track::-webkit-scrollbar{display:none}
+  .client-track.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
+  .client-track.drag .client-card{pointer-events:none}
+  .client-dots{display:flex;justify-content:center;gap:8px;margin-top:6px}
+  .client-dots button{width:8px;height:8px;border-radius:99px;border:0;background:rgba(255,255,255,.22);
+    transition:width .35s,background .35s;cursor:none;padding:0}
+  .client-dots button.on{width:28px;background:var(--grad)}
+  @media (hover:none){.client-dots button{cursor:pointer}}
+  .client-card{flex:0 0 min(440px,80vw);scroll-snap-align:start;flex-direction:column;
+    position:relative;display:flex;gap:28px;justify-content:space-between;
+    min-height:420px;padding:34px;border:1px solid var(--line);border-radius:18px;overflow:hidden;isolation:isolate;
     background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
     transition:transform .35s,border-color .35s,background .35s}
   .client-card::before{content:'';position:absolute;inset:0;opacity:.86;z-index:-1;
@@ -192,7 +209,23 @@
     padding:6px 11px;background:rgba(0,0,0,.12)}
   .client-wallart{--client-a:#ffd479;--client-b:#37e6ff;--client-glow:rgba(255,212,121,.2)}
   .client-adorno{--client-a:#37e6ff;--client-b:#8b5cff;--client-glow:rgba(55,230,255,.18)}
-  .client-carbon{--client-a:#ff6b4a;--client-b:#d7dde8;--client-glow:rgba(255,107,74,.16)}
+  .client-maeterra{--client-a:#e9a27f;--client-b:#8fae7e;--client-glow:rgba(233,162,127,.2)}
+  .client-card.has-cover::after{display:none}
+  .client-body{margin-top:auto}
+  .has-cover .client-body{margin-top:6px}
+  .client-card .client-arrow{align-self:flex-end}
+  .client-cover{position:relative;margin:-34px -34px 0;height:230px;overflow:hidden}
+  .client-cover img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;
+    transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .client-cover::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,3,8,.85))}
+  .client-card:hover .client-cover img{transform:scale(1.05)}
+  .client-badge{position:absolute;left:20px;bottom:16px;z-index:2;width:56px;height:56px;border-radius:50%;
+    border:2px solid rgba(255,255,255,.85);overflow:hidden;background:#fff}
+  .client-badge img{width:100%;height:100%;object-fit:cover}
+  .client-badge.mono{display:grid;place-items:center;background:var(--client-b);color:#0b0714;font-weight:700;font-size:1.35rem;letter-spacing:-.02em}
+  .client-ig{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px;font-size:.8rem;color:var(--ink-dim)}
+  .client-ig b{color:var(--ink);font-weight:600}
+  .client-quote{font-style:italic;color:var(--client-a)!important;margin-bottom:10px}
 
   /* Process */
   .proc{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
@@ -287,8 +320,7 @@
     .burger{display:flex}
     .svc-grid{grid-template-columns:1fr}
     .svc{border-right:none!important;padding-right:0}
-    .client-strip{grid-template-columns:1fr;gap:38px}
-    .client-intro{position:relative;top:auto}
+    .client-head{flex-direction:column;align-items:flex-start;gap:24px;margin-bottom:30px}
     .proc{grid-template-columns:1fr 1fr}
     .why{grid-template-columns:1fr;gap:40px}
     .studio-card{max-width:440px;width:100%;margin:0 auto}
@@ -310,11 +342,13 @@
     .why > div:first-child h2,.why > div:first-child p{margin-left:auto;margin-right:auto}
     .contact-info{text-align:center}
     .contact-info .socials{justify-content:center}
+    .client-head{align-items:center}
     .client-intro{text-align:center}
     .client-intro p{margin-left:auto;margin-right:auto}
-    .client-card{grid-template-columns:1fr;gap:24px;text-align:left}
+    .client-nav{display:none}
+    .client-card{gap:24px;text-align:left;padding:28px;min-height:400px}
+    .client-cover{margin:-28px -28px 0;height:200px}
     .client-card::after{width:64px;height:64px;right:24px;top:24px}
-    .client-arrow{justify-self:start}
     .submit{justify-self:center}
   }
   @media(max-width:520px){
@@ -470,41 +504,67 @@
 
 <!-- Clients -->
 <section class="sec-pad" id="clientes">
-  <div class="wrap client-strip">
-    <div class="client-intro reveal">
-      <div class="eyebrow">Clientes</div>
-      <h2>Projetos que já estão no ar.</h2>
-      <p>Algumas marcas e produtos digitais que carregam direção criativa, interface, tecnologia e lançamento com assinatura NÓVA.</p>
+  <div class="wrap">
+    <div class="client-head">
+      <div class="client-intro reveal">
+        <div class="eyebrow">Clientes</div>
+        <h2>Projetos que já estão no ar.</h2>
+        <p>Algumas marcas e produtos digitais que carregam direção criativa, interface, tecnologia e lançamento com assinatura NÓVA. Arraste para o lado para ver todos.</p>
+      </div>
+      <div class="client-nav reveal" aria-label="Navegar pelos clientes">
+        <button class="client-btn" type="button" data-dir="-1" aria-label="Cliente anterior">←</button>
+        <span class="client-count" aria-live="polite">01 / 03</span>
+        <button class="client-btn" type="button" data-dir="1" aria-label="Próximo cliente">→</button>
+      </div>
     </div>
-    <div class="client-list">
-      <a class="client-card client-wallart reveal" href="https://wallartgen.com" target="_blank" rel="noopener">
-        <div>
+    <div class="client-track reveal" id="clientTrack" tabindex="0" aria-label="Carrossel de clientes">
+      <a class="client-card client-maeterra has-cover" href="https://www.maeterraescolawaldorf.com.br/" target="_blank" rel="noopener">
+        <div class="client-cover">
+          <img src="assets/clientes/mae-terra.jpg" alt="Post de matrículas 2027 da Mãe Terra Escola Waldorf" loading="lazy" width="640" height="640" />
+          <span class="client-badge"><img src="assets/clientes/mae-terra-logo.jpg" alt="Logo Mãe Terra" loading="lazy" width="150" height="150" /></span>
+        </div>
+        <div class="client-body">
+          <div class="client-kicker">Site institucional · Escola</div>
+          <h3>Mãe Terra</h3>
+          <p class="client-quote">“Menos pressa, mais infância.”</p>
+          <p>Site institucional para uma escola Waldorf de educação infantil em Santa Felicidade, Curitiba. Conta a história da escola, explica a pedagogia, mostra o maternal e o jardim, e leva as famílias direto para a matrícula e o WhatsApp.</p>
+          <div class="client-ig"><span>Instagram</span><b>@maeterraescolawaldorf</b><span>· 4,2 mil seguidores</span></div>
+          <div class="client-meta"><span>Site institucional</span><span>Educação</span><span>Matrículas</span></div>
+        </div>
+        <span class="client-arrow">↗</span>
+      </a>
+      <a class="client-card client-wallart has-cover" href="https://wallartgen.com" target="_blank" rel="noopener">
+        <div class="client-cover">
+          <img src="assets/clientes/wallart.jpg" alt="Painel de parede 3D do WallArt numa sala" loading="lazy" />
+          <span class="client-badge mono" aria-hidden="true">W</span>
+        </div>
+        <div class="client-body">
           <div class="client-kicker">Gerador 3D paramétrico</div>
           <h3>WallArt</h3>
+          <p class="client-quote">“Puxe o ímã. A parede se monta sozinha.”</p>
           <p>Estúdio de wall art paramétrica: o usuário move ímãs, ajusta cor e relevo em tempo real e exporta arquivos prontos para impressão 3D.</p>
+          <div class="client-ig"><span>Site</span><b>wallartgen.com</b><span>· lista de espera aberta</span></div>
           <div class="client-meta"><span>Produto digital</span><span>Landing page</span><span>3D</span></div>
         </div>
         <span class="client-arrow">↗</span>
       </a>
-      <a class="client-card client-adorno reveal" href="https://myadorno.com/" target="_blank" rel="noopener">
-        <div>
+      <a class="client-card client-adorno has-cover" href="https://myadorno.com/" target="_blank" rel="noopener">
+        <div class="client-cover">
+          <img src="assets/clientes/adorno.jpg" alt="Página inicial do Adorno com um puxador 3D" loading="lazy" />
+          <span class="client-badge mono" aria-hidden="true">A</span>
+        </div>
+        <div class="client-body">
           <div class="client-kicker">Catálogo e gerador</div>
           <h3>Adorno</h3>
+          <p class="client-quote">“Ajuste os parâmetros. A gente gera o arquivo.”</p>
           <p>Gerador paramétrico de puxadores para móveis, com catálogo, parâmetros editáveis e formatos de exportação pensados para quem imprime e vende.</p>
+          <div class="client-ig"><span>Site</span><b>myadorno.com</b><span>· cadastro de interesse aberto</span></div>
           <div class="client-meta"><span>SaaS</span><span>Paramétrico</span><span>Web app</span></div>
         </div>
         <span class="client-arrow">↗</span>
       </a>
-      <a class="client-card client-carbon reveal" href="https://officinacarbon.com" target="_blank" rel="noopener">
-        <div>
-          <div class="client-kicker">Marca em preparação</div>
-          <h3>Officina Carbon</h3>
-          <p>Presença digital em construção para uma marca com linguagem industrial, direta e premium. Primeira etapa no ar enquanto o projeto avança.</p>
-          <div class="client-meta"><span>Branding</span><span>Site</span><span>Em breve</span></div>
-        </div>
-        <span class="client-arrow">↗</span>
-      </a>
     </div>
+    <div class="client-dots" id="clientDots" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -616,7 +676,7 @@
   let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
   addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;d.style.left=x+'px';d.style.top=y+'px';});
   (function loop(){cx+=(x-cx)*.16;cy+=(y-cy)*.16;c.style.left=cx+'px';c.style.top=cy+'px';requestAnimationFrame(loop);})();
-  const grow='a,button,.chip,.svc,.tag,.client-card,.socials a,.big-link,.burger';
+  const grow='a,button,.chip,.svc,.tag,.client-card,.client-btn,.socials a,.big-link,.burger';
   document.querySelectorAll(grow).forEach(el=>{
     el.addEventListener('mouseenter',()=>c.classList.add('grow'));
     el.addEventListener('mouseleave',()=>c.classList.remove('grow'));
@@ -884,6 +944,43 @@ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.cla
 /* ---------- Reveal on scroll ---------- */
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- Clients carousel ---------- */
+(function(){
+  const track=document.getElementById('clientTrack');if(!track)return;
+  const cards=[...track.querySelectorAll('.client-card')];
+  const dots=document.getElementById('clientDots');
+  const count=document.querySelector('.client-count');
+  const [prev,next]=document.querySelectorAll('.client-btn');
+  const pad=n=>String(n).padStart(2,'0');
+  cards.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=-1;
+    b.addEventListener('click',()=>go(i));dots.appendChild(b);});
+  const step=()=>cards.length>1?cards[1].offsetLeft-cards[0].offsetLeft:track.clientWidth;
+  function current(){return Math.min(cards.length-1,Math.round(track.scrollLeft/step()));}
+  function go(i){i=Math.max(0,Math.min(cards.length-1,i));track.scrollTo({left:cards[i].offsetLeft-cards[0].offsetLeft,behavior:'smooth'});}
+  function update(){const end=track.scrollLeft+track.clientWidth>=track.scrollWidth-4;
+    const i=end?cards.length-1:current();
+    count.textContent=pad(i+1)+' / '+pad(cards.length);
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    prev.disabled=track.scrollLeft<=4;next.disabled=end;}
+  prev.addEventListener('click',()=>go(current()-1));
+  next.addEventListener('click',()=>go(current()+1));
+  track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(current()+1);}
+    if(e.key==='ArrowLeft'){e.preventDefault();go(current()-1);}});
+  let raf;track.addEventListener('scroll',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(update);},{passive:true});
+  addEventListener('resize',update);
+  /* drag with mouse (touch already scrolls natively) */
+  let down=false,moved=false,sx=0,sl=0;
+  track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=track.scrollLeft;});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;
+    if(!moved&&Math.abs(dx)>6){moved=true;track.classList.add('drag');}
+    if(moved)track.scrollLeft=sl-dx;});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;
+    if(moved){track.classList.remove('drag');go(current());}});
+  track.addEventListener('click',e=>{if(moved){e.preventDefault();moved=false;}},true);
+  track.addEventListener('dragstart',e=>e.preventDefault());
+  update();
+})();
 
 /* ---------- Service card glow follow ---------- */
 document.querySelectorAll('.svc').forEach(s=>s.addEventListener('mousemove',e=>{
