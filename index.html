@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>NÓVA — Estúdio Criativo Digital</title>
-<meta name="description" content="Estúdio criativo digital. Sites, vídeo, conteúdo para campanhas, branding, redes sociais e prototipagem 3D." />
+<title data-en="NÓVA — Digital Creative Studio">NÓVA — Estúdio Criativo Digital</title>
+<meta name="description" data-en="NÓVA is a digital creative studio in Curitiba, Brazil. We design brand identities, websites and apps, produce videos and social campaigns, and build 3D prototypes." content="Estúdio criativo digital. Sites, vídeo, conteúdo para campanhas, branding, redes sociais e prototipagem 3D." />
+<link rel="alternate" hreflang="pt-BR" href="https://www.nvaestudio.com/?lang=pt">
+<link rel="alternate" hreflang="en" href="https://www.nvaestudio.com/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://www.nvaestudio.com/">
 <style>
   :root{
     --bg:#050308;
@@ -286,7 +289,7 @@
     padding:14px 0;color:var(--ink);font-size:1rem;font-family:inherit;transition:border-color .3s}
   .field textarea{resize:none;min-height:80px}
   .field input:focus,.field textarea:focus{outline:none;border-color:var(--violet)}
-  .field input:focus~label,.field input:valid~label,
+  .field input:focus~label,.field input:not(:placeholder-shown)~label,
   .field textarea:focus~label,.field textarea:valid~label{top:-12px;font-size:.72rem;color:var(--violet);letter-spacing:.05em}
   .chips{display:flex;flex-wrap:wrap;gap:10px}
   .chip{font-size:.8rem;color:var(--ink-dim);border:1px solid var(--line);padding:9px 16px;border-radius:30px;
@@ -375,6 +378,33 @@
     70%{box-shadow:0 10px 30px rgba(139,92,255,.45),0 0 0 16px rgba(255,78,205,0)}
     100%{box-shadow:0 10px 30px rgba(139,92,255,.45),0 0 0 0 rgba(255,78,205,0)}}
   @media(max-width:520px){.wa-fab{width:52px;height:52px;right:16px;bottom:16px}.wa-fab svg{width:27px;height:27px}}
+  .hero h1 .grad-text{padding-bottom:.15em;margin-bottom:-.15em}
+  @media(max-width:365px){
+    .hero .eyebrow{font-size:.65rem;letter-spacing:.28em}
+    .hero h1{font-size:11vw}
+    .hero-tags{gap:8px}
+    .hero-tags .tag{padding:7px 11px}
+  }
+  .nav-links{margin-left:auto}
+  .language{display:flex;align-items:center;margin-left:26px;position:relative;z-index:110;
+    border:1px solid rgba(214,207,240,.22);padding:3px;background:rgba(11,7,20,.62);border-radius:40px}
+  .language a{display:grid;place-items:center;width:39px;height:30px;border-radius:32px;
+    color:var(--ink-dim);font-size:.73rem;letter-spacing:.04em;font-weight:600;transition:background .2s,color .2s}
+  .language a:hover{background:rgba(139,92,255,.22);color:white}
+  .language a[aria-current]{background:var(--ink);color:var(--bg)}
+  .language a:focus-visible,.burger:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+  .burger{border:0;background:none;padding:10px 0 10px 8px;margin-left:12px}
+  @media(max-width:900px){
+    .language{margin-left:auto}
+    .language a{width:41px;height:34px}
+    .nav-links{height:100dvh;overflow-y:auto;padding:90px 0 42px;justify-content:safe center;
+      visibility:hidden;transition:transform .35s,visibility 0s .35s}
+    .nav-links.open{visibility:visible;transition-delay:0s}
+  }
+  @media(max-height:740px){
+    header.hero{padding-top:100px;padding-bottom:98px}
+    .scroll-hint{bottom:16px}
+  }
 </style>
 </head>
 <body>
@@ -397,53 +427,57 @@
 <nav id="nav">
   <a href="#top" class="brand"><span class="orb"></span>NÓVA</a>
   <div class="nav-links" id="navLinks">
-    <a href="#servicos">Serviços</a>
-    <a href="#clientes">Clientes</a>
-    <a href="#processo">Processo</a>
-    <a href="#estudio">Estúdio</a>
-    <a href="#contato" class="nav-cta">Vamos conversar</a>
+    <a href="#servicos" data-en="Services">Serviços</a>
+    <a href="#clientes" data-en="Clients">Clientes</a>
+    <a href="#processo" data-en="Process">Processo</a>
+    <a href="#estudio" data-en="Studio">Estúdio</a>
+    <a href="#contato" class="nav-cta" data-en="Let’s talk">Vamos conversar</a>
   </div>
-  <div class="burger" id="burger"><span></span><span></span><span></span></div>
+  <div class="language" role="group" aria-label="Idioma" data-en="Language">
+    <a href="?lang=pt" lang="pt-BR" hreflang="pt-BR" data-lang="pt" aria-label="Português" aria-current="true">PT</a>
+    <a href="?lang=en" lang="en" hreflang="en" data-lang="en" aria-label="English">EN</a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- Hero -->
 <header class="hero" id="top">
   <div class="hero-inner">
-    <div class="eyebrow reveal">Estúdio criativo digital</div>
+    <div class="eyebrow reveal" data-en="Digital creative studio">Estúdio criativo digital</div>
     <h1>
-      <span class="l" style="animation-delay:.15s">Ideias que</span><br>
-      <span class="l grad-text" style="animation-delay:.3s">ganham vida.</span>
+      <span class="l" style="animation-delay:.15s" data-en="Ideas come">Ideias que</span><br>
+      <span class="l grad-text" style="animation-delay:.3s" data-en="to life.">ganham vida.</span>
     </h1>
     <div class="hero-sub">
-      <p>Direção criativa de ponta a ponta. Identidade, sites, vídeo e 3D criados para fazer sua marca parar o dedo e virar referência.</p>
+      <p data-en="We design brand identities, build websites, and create video and 3D work that make people stop scrolling.">Direção criativa de ponta a ponta. Identidade, sites, vídeo e 3D criados para fazer sua marca parar o dedo e virar referência.</p>
       <div class="hero-tags">
-        <span class="tag">Sites</span>
+        <span class="tag" data-en="Websites">Sites</span>
         <span class="tag">Apps</span>
-        <span class="tag">Vídeo</span>
-        <span class="tag">Campanhas</span>
+        <span class="tag" data-en="Video">Vídeo</span>
+        <span class="tag" data-en="Campaigns">Campanhas</span>
         <span class="tag">Branding</span>
         <span class="tag">Social</span>
         <span class="tag">3D</span>
       </div>
     </div>
   </div>
-  <div class="scroll-hint"><span>Role para explorar</span><span class="ln"></span></div>
+  <div class="scroll-hint"><span data-en="Scroll to explore">Role para explorar</span><span class="ln"></span></div>
 </header>
 
 <!-- Marquee -->
 <div class="marquee">
   <div class="marquee-track">
-    <span>Sites &amp; Web</span><span>Aplicativos</span><span>Vídeo &amp; Motion</span><span>Conteúdo</span>
-    <span>Branding</span><span>Redes Sociais</span><span>Prototipagem 3D</span>
-    <span>Sites &amp; Web</span><span>Aplicativos</span><span>Vídeo &amp; Motion</span><span>Conteúdo</span>
-    <span>Branding</span><span>Redes Sociais</span><span>Prototipagem 3D</span>
+    <span data-en="Web design">Sites &amp; Web</span><span data-en="Apps">Aplicativos</span><span data-en="Video &amp; Motion">Vídeo &amp; Motion</span><span data-en="Content">Conteúdo</span>
+    <span>Branding</span><span data-en="Social Media">Redes Sociais</span><span data-en="3D Prototyping">Prototipagem 3D</span>
+    <span data-en="Web design">Sites &amp; Web</span><span data-en="Apps">Aplicativos</span><span data-en="Video &amp; Motion">Vídeo &amp; Motion</span><span data-en="Content">Conteúdo</span>
+    <span>Branding</span><span data-en="Social Media">Redes Sociais</span><span data-en="3D Prototyping">Prototipagem 3D</span>
   </div>
 </div>
 
 <!-- Manifesto -->
 <section class="sec-pad">
   <div class="wrap manifesto reveal">
-    <p><span class="hl">Marca não é logo.</span> <span class="dim">É a primeira impressão, o feed que segura o dedo, o vídeo que faz parar de rolar e o site que transforma curiosidade em cliente.</span> <span class="hl">A gente cuida de tudo isso.</span></p>
+    <p><span class="hl" data-en="What makes a brand memorable?">Marca não é logo.</span> <span class="dim" data-en="The post that catches your eye, the film you watch to the end, the website that turns curiosity into a first order.">É a primeira impressão, o feed que segura o dedo, o vídeo que faz parar de rolar e o site que transforma curiosidade em cliente.</span> <span class="hl" data-en="We create all three.">A gente cuida de tudo isso.</span></p>
   </div>
 </section>
 
@@ -451,51 +485,51 @@
 <section class="sec-pad" id="servicos">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">O que fazemos</div>
-      <h2>Sete frentes, uma direção criativa.</h2>
-      <p>Tudo o que sua marca precisa para existir e crescer no digital — sem terceirizar a alma do projeto.</p>
+      <div class="eyebrow" data-en="What we do">O que fazemos</div>
+      <h2 data-en="Seven services, one creative team.">Sete frentes, uma direção criativa.</h2>
+      <p data-en="Our team takes your brand from the first idea to a full online presence.">Tudo o que sua marca precisa para existir e crescer no digital — sem terceirizar a alma do projeto.</p>
     </div>
     <div class="svc-grid" id="svcGrid">
       <div class="svc reveal"><div class="glow"></div><span class="arrow">↗</span>
         <div class="svc-num">01</div>
-        <h3>Sites &amp; Experiências Web</h3>
-        <p>Sites rápidos, bonitos e feitos para converter — do institucional à landing page de campanha.</p>
-        <div class="doit"><b>Landing pages</b><b>Institucional</b><b>Portfólios</b></div>
+        <h3 data-en="Websites &amp; Digital Experiences">Sites &amp; Experiências Web</h3>
+        <p data-en="We build fast, distinctive websites that turn visits into inquiries and sales, from company sites to campaign landing pages.">Sites rápidos, bonitos e feitos para converter — do institucional à landing page de campanha.</p>
+        <div class="doit"><b>Landing pages</b><b data-en="Company websites">Institucional</b><b data-en="Portfolios">Portfólios</b></div>
       </div>
       <div class="svc reveal"><div class="glow"></div><span class="arrow">↗</span>
         <div class="svc-num">02</div>
-        <h3>Edição &amp; Criação de Vídeo</h3>
-        <p>Do roteiro ao corte final. Reels, VSLs, institucionais e motion que prendem a atenção.</p>
-        <div class="doit"><b>Reels</b><b>Motion</b><b>Edição</b></div>
+        <h3 data-en="Video Production &amp; Editing">Edição &amp; Criação de Vídeo</h3>
+        <p data-en="From script to final cut, we create reels, sales videos, brand films, and motion graphics that hold attention.">Do roteiro ao corte final. Reels, VSLs, institucionais e motion que prendem a atenção.</p>
+        <div class="doit"><b>Reels</b><b>Motion</b><b data-en="Editing">Edição</b></div>
       </div>
       <div class="svc reveal"><div class="glow"></div><span class="arrow">↗</span>
         <div class="svc-num">03</div>
-        <h3>Conteúdo para Campanhas</h3>
-        <p>Conceito, roteiro e peças pensados para uma ação com objetivo claro — lançamento, oferta ou data.</p>
-        <div class="doit"><b>Conceito</b><b>Roteiro</b><b>Peças</b></div>
+        <h3 data-en="Campaign Content">Conteúdo para Campanhas</h3>
+        <p data-en="We develop the concept, script, and creative assets for product launches, promotions, and seasonal campaigns.">Conceito, roteiro e peças pensados para uma ação com objetivo claro — lançamento, oferta ou data.</p>
+        <div class="doit"><b data-en="Concept">Conceito</b><b data-en="Script">Roteiro</b><b data-en="Assets">Peças</b></div>
       </div>
       <div class="svc reveal"><div class="glow"></div><span class="arrow">↗</span>
         <div class="svc-num">04</div>
-        <h3>Branding &amp; Identidade</h3>
-        <p>Nome, logo, paleta, tipografia e o sistema visual completo para sua marca ter personalidade.</p>
-        <div class="doit"><b>Identidade</b><b>Logo</b><b>Guia de marca</b></div>
+        <h3 data-en="Branding &amp; Visual Identity">Branding &amp; Identidade</h3>
+        <p data-en="We create a name, logo, color palette, and type system that give your brand a recognizable voice.">Nome, logo, paleta, tipografia e o sistema visual completo para sua marca ter personalidade.</p>
+        <div class="doit"><b data-en="Visual identity">Identidade</b><b>Logo</b><b data-en="Brand guidelines">Guia de marca</b></div>
       </div>
       <div class="svc reveal"><div class="glow"></div><span class="arrow">↗</span>
         <div class="svc-num">05</div>
-        <h3>Redes Sociais</h3>
-        <p>Presença consistente: linha visual, criativos e conteúdo que constrói audiência de verdade.</p>
-        <div class="doit"><b>Feed</b><b>Stories</b><b>Criativos</b></div>
+        <h3 data-en="Social Media">Redes Sociais</h3>
+        <p data-en="We design a consistent look for your channels and create posts and ads that give people a reason to follow you.">Presença consistente: linha visual, criativos e conteúdo que constrói audiência de verdade.</p>
+        <div class="doit"><b>Feed</b><b>Stories</b><b data-en="Ad creative">Criativos</b></div>
       </div>
       <div class="svc reveal"><div class="glow"></div><span class="arrow">↗</span>
         <div class="svc-num">06</div>
-        <h3>Prototipagem 3D</h3>
-        <p>Modelagem e render 3D para produtos, embalagens e cenas — antes de existirem no mundo real.</p>
-        <div class="doit"><b>Modelagem</b><b>Render</b><b>Produto</b></div>
+        <h3 data-en="3D Prototyping">Prototipagem 3D</h3>
+        <p data-en="Our 3D models and renders let you preview products, packaging, and spaces before production.">Modelagem e render 3D para produtos, embalagens e cenas — antes de existirem no mundo real.</p>
+        <div class="doit"><b data-en="Modeling">Modelagem</b><b data-en="Rendering">Render</b><b data-en="Product design">Produto</b></div>
       </div>
       <div class="svc reveal"><div class="glow"></div><span class="arrow">↗</span>
         <div class="svc-num">07</div>
-        <h3>Criação de Aplicativos</h3>
-        <p>Apps mobile e web sob medida — do protótipo à publicação, com foco em experiência e performance.</p>
+        <h3 data-en="App Development">Criação de Aplicativos</h3>
+        <p data-en="We design and build custom mobile and web apps, from the first interactive prototype to a fast, intuitive release.">Apps mobile e web sob medida — do protótipo à publicação, com foco em experiência e performance.</p>
         <div class="doit"><b>iOS &amp; Android</b><b>Web apps</b><b>UX/UI</b></div>
       </div>
     </div>
@@ -507,59 +541,59 @@
   <div class="wrap">
     <div class="client-head">
       <div class="client-intro reveal">
-        <div class="eyebrow">Clientes</div>
-        <h2>Projetos que já estão no ar.</h2>
-        <p>Algumas marcas e produtos digitais que carregam direção criativa, interface, tecnologia e lançamento com assinatura NÓVA. Arraste para o lado para ver todos.</p>
+        <div class="eyebrow" data-en="Clients">Clientes</div>
+        <h2 data-en="Our work in the wild.">Projetos que já estão no ar.</h2>
+        <p data-en="Explore the brands and digital products we’ve helped design, build, and launch. Swipe or drag to see each project.">Algumas marcas e produtos digitais que carregam direção criativa, interface, tecnologia e lançamento com assinatura NÓVA. Arraste para o lado para ver todos.</p>
       </div>
-      <div class="client-nav reveal" aria-label="Navegar pelos clientes">
-        <button class="client-btn" type="button" data-dir="-1" aria-label="Cliente anterior">←</button>
+      <div class="client-nav reveal" data-en="Browse clients" aria-label="Navegar pelos clientes">
+        <button class="client-btn" type="button" data-dir="-1" data-en="Previous client" aria-label="Cliente anterior">←</button>
         <span class="client-count" aria-live="polite">01 / 03</span>
-        <button class="client-btn" type="button" data-dir="1" aria-label="Próximo cliente">→</button>
+        <button class="client-btn" type="button" data-dir="1" data-en="Next client" aria-label="Próximo cliente">→</button>
       </div>
     </div>
-    <div class="client-track reveal" id="clientTrack" tabindex="0" aria-label="Carrossel de clientes">
+    <div class="client-track reveal" id="clientTrack" tabindex="0" data-en="Client carousel" aria-label="Carrossel de clientes">
       <a class="client-card client-maeterra has-cover" href="https://www.maeterraescolawaldorf.com.br/" target="_blank" rel="noopener">
         <div class="client-cover">
-          <img src="assets/clientes/mae-terra.jpg" alt="Post de matrículas 2027 da Mãe Terra Escola Waldorf" loading="lazy" width="640" height="640" />
-          <span class="client-badge"><img src="assets/clientes/mae-terra-logo.jpg" alt="Logo Mãe Terra" loading="lazy" width="150" height="150" /></span>
+          <img src="assets/clientes/mae-terra.jpg" data-en="2027 enrollment announcement for Mãe Terra Escola Waldorf" alt="Post de matrículas 2027 da Mãe Terra Escola Waldorf" loading="lazy" width="640" height="640" />
+          <span class="client-badge"><img src="assets/clientes/mae-terra-logo.jpg" data-en="Mãe Terra logo" alt="Logo Mãe Terra" loading="lazy" width="150" height="150" /></span>
         </div>
         <div class="client-body">
-          <div class="client-kicker">Site institucional · Escola</div>
+          <div class="client-kicker" data-en="School website · Early education">Site institucional · Escola</div>
           <h3>Mãe Terra</h3>
-          <p class="client-quote">“Menos pressa, mais infância.”</p>
-          <p>Site institucional para uma escola Waldorf de educação infantil em Santa Felicidade, Curitiba. Conta a história da escola, explica a pedagogia, mostra o maternal e o jardim, e leva as famílias direto para a matrícula e o WhatsApp.</p>
-          <div class="client-ig"><span>Instagram</span><b>@maeterraescolawaldorf</b><span>· 4,2 mil seguidores</span></div>
-          <div class="client-meta"><span>Site institucional</span><span>Educação</span><span>Matrículas</span></div>
+          <p class="client-quote" data-en="“Less hurry, more time to be a child.”">“Menos pressa, mais infância.”</p>
+          <p data-en="A website for a Waldorf preschool in Santa Felicidade, Curitiba, Brazil. Families can explore the school’s history, teaching approach, and early childhood programs, then start enrollment or reach the school on WhatsApp.">Site institucional para uma escola Waldorf de educação infantil em Santa Felicidade, Curitiba. Conta a história da escola, explica a pedagogia, mostra o maternal e o jardim, e leva as famílias direto para a matrícula e o WhatsApp.</p>
+          <div class="client-ig"><span>Instagram</span><b>@maeterraescolawaldorf</b><span data-en="· 4.2K followers">· 4,2 mil seguidores</span></div>
+          <div class="client-meta"><span data-en="School website">Site institucional</span><span data-en="Education">Educação</span><span data-en="Enrollment">Matrículas</span></div>
         </div>
         <span class="client-arrow">↗</span>
       </a>
       <a class="client-card client-wallart has-cover" href="https://wallartgen.com" target="_blank" rel="noopener">
         <div class="client-cover">
-          <img src="assets/clientes/wallart.jpg" alt="Painel de parede 3D do WallArt numa sala" loading="lazy" />
+          <img src="assets/clientes/wallart.jpg" data-en="A WallArt 3D wall panel in a living room" alt="Painel de parede 3D do WallArt numa sala" loading="lazy" />
           <span class="client-badge mono" aria-hidden="true">W</span>
         </div>
         <div class="client-body">
-          <div class="client-kicker">Gerador 3D paramétrico</div>
+          <div class="client-kicker" data-en="Parametric 3D design tool">Gerador 3D paramétrico</div>
           <h3>WallArt</h3>
-          <p class="client-quote">“Puxe o ímã. A parede se monta sozinha.”</p>
-          <p>Estúdio de wall art paramétrica: o usuário move ímãs, ajusta cor e relevo em tempo real e exporta arquivos prontos para impressão 3D.</p>
-          <div class="client-ig"><span>Site</span><b>wallartgen.com</b><span>· lista de espera aberta</span></div>
-          <div class="client-meta"><span>Produto digital</span><span>Landing page</span><span>3D</span></div>
+          <p class="client-quote" data-en="“Move a magnet and watch the wall take shape.”">“Puxe o ímã. A parede se monta sozinha.”</p>
+          <p data-en="An interactive design tool for 3D wall art. Users drag magnets, adjust color and depth in real time, and export files ready for 3D printing.">Estúdio de wall art paramétrica: o usuário move ímãs, ajusta cor e relevo em tempo real e exporta arquivos prontos para impressão 3D.</p>
+          <div class="client-ig"><span data-en="Website">Site</span><b>wallartgen.com</b><span data-en="· Waitlist open">· lista de espera aberta</span></div>
+          <div class="client-meta"><span data-en="Digital product">Produto digital</span><span>Landing page</span><span>3D</span></div>
         </div>
         <span class="client-arrow">↗</span>
       </a>
       <a class="client-card client-adorno has-cover" href="https://myadorno.com/" target="_blank" rel="noopener">
         <div class="client-cover">
-          <img src="assets/clientes/adorno.jpg" alt="Página inicial do Adorno com um puxador 3D" loading="lazy" />
+          <img src="assets/clientes/adorno.jpg" data-en="Adorno homepage featuring a 3D cabinet handle" alt="Página inicial do Adorno com um puxador 3D" loading="lazy" />
           <span class="client-badge mono" aria-hidden="true">A</span>
         </div>
         <div class="client-body">
-          <div class="client-kicker">Catálogo e gerador</div>
+          <div class="client-kicker" data-en="Product catalog and design tool">Catálogo e gerador</div>
           <h3>Adorno</h3>
-          <p class="client-quote">“Ajuste os parâmetros. A gente gera o arquivo.”</p>
-          <p>Gerador paramétrico de puxadores para móveis, com catálogo, parâmetros editáveis e formatos de exportação pensados para quem imprime e vende.</p>
-          <div class="client-ig"><span>Site</span><b>myadorno.com</b><span>· cadastro de interesse aberto</span></div>
-          <div class="client-meta"><span>SaaS</span><span>Paramétrico</span><span>Web app</span></div>
+          <p class="client-quote" data-en="“You set the dimensions. We generate the file.”">“Ajuste os parâmetros. A gente gera o arquivo.”</p>
+          <p data-en="A parametric design tool for people who 3D print and sell cabinet handles. Users can choose a model from the catalog, adjust the settings, and export a print-ready file.">Gerador paramétrico de puxadores para móveis, com catálogo, parâmetros editáveis e formatos de exportação pensados para quem imprime e vende.</p>
+          <div class="client-ig"><span data-en="Website">Site</span><b>myadorno.com</b><span data-en="· Register your interest">· cadastro de interesse aberto</span></div>
+          <div class="client-meta"><span>SaaS</span><span data-en="Parametric design">Paramétrico</span><span>Web app</span></div>
         </div>
         <span class="client-arrow">↗</span>
       </a>
@@ -572,14 +606,14 @@
 <section class="sec-pad" id="processo">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="eyebrow">Como trabalhamos</div>
-      <h2>Do briefing ao lançamento, sem ruído.</h2>
+      <div class="eyebrow" data-en="How we work">Como trabalhamos</div>
+      <h2 data-en="From brief to launch.">Do briefing ao lançamento, sem ruído.</h2>
     </div>
     <div class="proc">
-      <div class="step reveal"><span class="n"></span><div class="k">01 — Imersão</div><h4>Entender</h4><p>Conversa franca sobre marca, público e objetivo. Sem imersão não tem criação.</p></div>
-      <div class="step reveal"><span class="n"></span><div class="k">02 — Conceito</div><h4>Criar</h4><p>Direção criativa e conceito antes de qualquer pixel. A ideia guia a execução.</p></div>
-      <div class="step reveal"><span class="n"></span><div class="k">03 — Produção</div><h4>Fazer</h4><p>Design, código, vídeo e 3D produzidos com acompanhamento e revisões.</p></div>
-      <div class="step reveal"><span class="n"></span><div class="k">04 — Entrega</div><h4>Lançar</h4><p>Entrega final, ajustes e suporte para colocar tudo no ar do jeito certo.</p></div>
+      <div class="step reveal"><span class="n"></span><div class="k" data-en="01 — Discovery">01 — Imersão</div><h4 data-en="Listen">Entender</h4><p data-en="We start by asking about your brand, who you want to reach, and what you want to achieve.">Conversa franca sobre marca, público e objetivo. Sem imersão não tem criação.</p></div>
+      <div class="step reveal"><span class="n"></span><div class="k" data-en="02 — Concept">02 — Conceito</div><h4 data-en="Define">Criar</h4><p data-en="We agree on a central idea and a visual direction before we start designing.">Direção criativa e conceito antes de qualquer pixel. A ideia guia a execução.</p></div>
+      <div class="step reveal"><span class="n"></span><div class="k" data-en="03 — Production">03 — Produção</div><h4 data-en="Build">Fazer</h4><p data-en="We design, code, edit, and model in 3D. You review the work and give feedback along the way.">Design, código, vídeo e 3D produzidos com acompanhamento e revisões.</p></div>
+      <div class="step reveal"><span class="n"></span><div class="k" data-en="04 — Delivery">04 — Entrega</div><h4 data-en="Launch">Lançar</h4><p data-en="We make the final adjustments, hand over the files, and help you go live.">Entrega final, ajustes e suporte para colocar tudo no ar do jeito certo.</p></div>
     </div>
   </div>
 </section>
@@ -588,13 +622,13 @@
 <section class="sec-pad" id="estudio">
   <div class="wrap why">
     <div class="reveal">
-      <div class="eyebrow">O estúdio</div>
-      <h2 style="font-size:clamp(2rem,5vw,3.6rem);line-height:1.04;margin-bottom:20px">Um estúdio. Todas as frentes da sua marca.</h2>
-      <p style="color:var(--ink-dim);line-height:1.7;font-size:1.02rem;margin-bottom:38px;max-width:460px">Marca, site, vídeo, social e 3D sob uma única visão criativa. Nada de fornecedor solto e resultado desconexo — cada peça conversa com a próxima e constrói a mesma história.</p>
+      <div class="eyebrow" data-en="The studio">O estúdio</div>
+      <h2 style="font-size:clamp(2rem,5vw,3.6rem);line-height:1.04;margin-bottom:20px" data-en="One studio for every side of your brand.">Um estúdio. Todas as frentes da sua marca.</h2>
+      <p style="color:var(--ink-dim);line-height:1.7;font-size:1.02rem;margin-bottom:38px;max-width:460px" data-en="The same team shapes your identity, website, videos, social content, and 3D work. Your customers recognize you wherever they find you.">Marca, site, vídeo, social e 3D sob uma única visão criativa. Nada de fornecedor solto e resultado desconexo — cada peça conversa com a próxima e constrói a mesma história.</p>
       <div class="why-list">
-        <div class="why-item"><div class="ico">◈</div><div><h4>Direção criativa unificada</h4><p>Uma só assinatura visual em tudo — coerente do primeiro post ao produto 3D.</p></div></div>
-        <div class="why-item"><div class="ico">⬡</div><div><h4>Estética com propósito</h4><p>Bonito é o mínimo. Cada peça existe para converter atenção em cliente.</p></div></div>
-        <div class="why-item"><div class="ico">✦</div><div><h4>Padrão premium, ponta a ponta</h4><p>Acabamento de estúdio grande — do briefing à entrega final.</p></div></div>
+        <div class="why-item"><div class="ico">◈</div><div><h4 data-en="One creative direction">Direção criativa unificada</h4><p data-en="A consistent visual identity, from your first social post to a 3D product render.">Uma só assinatura visual em tudo — coerente do primeiro post ao produto 3D.</p></div></div>
+        <div class="why-item"><div class="ico">⬡</div><div><h4 data-en="Design with a purpose">Estética com propósito</h4><p data-en="We plan each piece around what you want people to do next, from booking a call to placing an order.">Bonito é o mínimo. Cada peça existe para converter atenção em cliente.</p></div></div>
+        <div class="why-item"><div class="ico">✦</div><div><h4 data-en="Attention to detail">Padrão premium, ponta a ponta</h4><p data-en="We refine the details at every stage, from the first brief to the final files.">Acabamento de estúdio grande — do briefing à entrega final.</p></div></div>
       </div>
     </div>
     <div class="studio-card reveal">
@@ -605,7 +639,7 @@
           <span class="rl-tc" id="rlTc">00:00</span>
         </div>
         <div class="rl-bottom">
-          <div class="rl-sub" id="rlSub">Identidade &amp; logo</div>
+          <div class="rl-sub" id="rlSub" data-en="Visual identity &amp; logo">Identidade &amp; logo</div>
           <div class="rl-dots" id="rlDots"></div>
         </div>
       </div>
@@ -616,9 +650,9 @@
 <!-- CTA -->
 <section class="cta" id="contato">
   <div class="wrap reveal">
-    <h2>Pronto para<br><span class="grad-text">se destacar?</span></h2>
-    <a href="#form" class="big-link">Iniciar um projeto <span>→</span></a>
-    <div class="sub">Resposta em até 24h.</div>
+    <h2><span data-en="Ready to">Pronto para</span><br><span class="grad-text" data-en="stand out?">se destacar?</span></h2>
+    <a href="#form" class="big-link"><span data-en="Start a project">Iniciar um projeto</span> <span>→</span></a>
+    <div class="sub" data-en="We reply within 24 hours.">Resposta em até 24h.</div>
   </div>
 </section>
 
@@ -626,25 +660,25 @@
 <section class="sec-pad" id="form" style="padding-top:0">
   <div class="wrap contact">
     <div class="contact-info reveal">
-      <h3>Conta pra gente<br>o que você precisa.</h3>
-      <p>Um projeto, uma ideia solta ou só uma dúvida — manda que a gente responde.</p>
+      <h3><span data-en="Tell us">Conta pra gente</span><br><span data-en="what you need.">o que você precisa.</span></h3>
+      <p data-en="Have a brief, a rough idea, or a question? We’d love to hear from you.">Um projeto, uma ideia solta ou só uma dúvida — manda que a gente responde.</p>
       <a href="mailto:mbrgprodutosltda@gmail.com" class="mail">mbrgprodutosltda@gmail.com</a>
     </div>
-    <form class="reveal" id="contactForm" onsubmit="return false">
+    <form class="reveal" id="contactForm" novalidate>
       <div class="row">
-        <div class="field"><input type="text" id="nome" required><label for="nome">Seu nome</label></div>
-        <div class="field"><input type="email" id="email" required><label for="email">Seu e-mail</label></div>
+        <div class="field"><input type="text" id="nome" placeholder=" " autocomplete="name" required><label for="nome" data-en="Your name">Seu nome</label></div>
+        <div class="field"><input type="email" id="email" placeholder=" " autocomplete="email" required><label for="email" data-en="Your email">Seu e-mail</label></div>
       </div>
       <div>
-        <div style="font-size:.75rem;letter-spacing:.1em;color:var(--muted);margin-bottom:14px;text-transform:uppercase">O que você precisa?</div>
+        <div style="font-size:.75rem;letter-spacing:.1em;color:var(--muted);margin-bottom:14px;text-transform:uppercase" data-en="What do you need?">O que você precisa?</div>
         <div class="chips" id="chips">
-          <span class="chip">Site</span><span class="chip">Vídeo</span><span class="chip">Campanha</span>
+          <span class="chip" data-en="Website">Site</span><span class="chip" data-en="Video">Vídeo</span><span class="chip" data-en="Campaign">Campanha</span>
           <span class="chip">Branding</span><span class="chip">Social</span><span class="chip">3D</span>
         </div>
       </div>
-      <div class="field"><textarea id="msg" required></textarea><label for="msg">Conta um pouco do projeto</label></div>
-      <button class="submit" id="submitBtn">Enviar mensagem</button>
-      <div class="form-note" id="formNote">Ao enviar, abrimos seu app de e-mail com a mensagem pronta.</div>
+      <div class="field"><textarea id="msg" required></textarea><label for="msg" data-en="Tell us about your project">Conta um pouco do projeto</label></div>
+      <button class="submit" id="submitBtn" data-en="Send message">Enviar mensagem</button>
+      <div class="form-note" id="formNote" role="status" data-en="This opens your email app with a draft ready to send.">Ao enviar, abrimos seu app de e-mail com a mensagem pronta.</div>
     </form>
   </div>
 </section>
@@ -653,13 +687,58 @@
 <footer>
   <div class="foot-mark">NÓVA</div>
   <div class="foot-bar">
-    <span>© 2026 NÓVA Estúdio — Estúdio criativo digital</span>
-    <span>Direção criativa ✦ do briefing ao lançamento</span>
-    <a href="#top">Voltar ao topo ↑</a>
+    <span data-en="© 2026 NÓVA Studio — Digital creative studio">© 2026 NÓVA Estúdio — Estúdio criativo digital</span>
+    <span data-en="Creative direction ✦ from brief to launch">Direção criativa ✦ do briefing ao lançamento</span>
+    <a href="#top" data-en="Back to top ↑">Voltar ao topo ↑</a>
   </div>
 </footer>
 
+<a class="wa-fab" href="https://wa.me/5541999048223?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener" data-en="Chat on WhatsApp" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M16 .6C7.5.6.6 7.5.6 16c0 2.8.7 5.4 2.1 7.8L.5 31.5l7.9-2.1c2.3 1.3 4.9 2 7.6 2 8.5 0 15.4-6.9 15.4-15.4S24.5.6 16 .6zm0 28.2c-2.5 0-4.8-.7-6.8-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a12.7 12.7 0 01-2-6.8C3.2 8.9 9 3.1 16 3.1S28.9 8.9 28.9 16 23.1 28.8 16 28.8zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-2.3-1.1-3.8-2-5.3-4.6-.4-.7.4-.6 1.1-2.1.1-.2.1-.4 0-.6-.1-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6 2.4 1 3.3 1.1 4.5.9.7-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.1-.3-.2-.7-.4z"/></svg>
+</a>
 <script>
+/* ---------- Language: explicit link, saved choice, then Portuguese ---------- */
+const languageLinks = document.querySelectorAll('.language a');
+const whatsapp = document.querySelector('.wa-fab');
+const whatsappPT = whatsapp.href;
+const formNote = document.getElementById('formNote');
+const translations = [...document.querySelectorAll('[data-en]')].map(el => {
+  const attr = ['aria-label', 'alt', 'content'].find(name => el.hasAttribute(name));
+  return {el, attr, pt: attr ? el.getAttribute(attr) : el.textContent};
+});
+let english = false;
+function setLanguage(lang) {
+  english = lang === 'en';
+  document.documentElement.lang = english ? 'en' : 'pt-BR';
+  for (const {el, attr, pt} of translations) {
+    const value = english ? el.dataset.en : pt;
+    if (attr) el.setAttribute(attr, value);
+    else el.textContent = value;
+  }
+  languageLinks.forEach(link => {
+    if (link.dataset.lang === lang) link.setAttribute('aria-current', 'true');
+    else link.removeAttribute('aria-current');
+  });
+  const wa = new URL(whatsappPT);
+  if (english) wa.searchParams.set('text', 'Hi! I found you through your website and would like to start a project.');
+  whatsapp.href = wa.href;
+  formNote.style.color = '';
+}
+const requested = new URLSearchParams(location.search).get('lang');
+let saved;
+try { saved = localStorage.getItem('nova.language'); } catch {}
+setLanguage(['en', 'pt'].includes(requested) ? requested : saved === 'en' ? 'en' : 'pt');
+languageLinks.forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  event.preventDefault();
+  const lang = link.dataset.lang;
+  const url = new URL(location.href);
+  url.searchParams.set('lang', lang);
+  history.replaceState(history.state, '', url);
+  try { localStorage.setItem('nova.language', lang); } catch {}
+  if (english !== (lang === 'en')) setLanguage(lang);
+}));
+
 /* ---------- Preloader ---------- */
 (function(){
   const fill=document.getElementById('plFill'),pct=document.getElementById('plPct'),pl=document.getElementById('preloader');
@@ -868,14 +947,22 @@
       ctx.strokeStyle='rgba(255,255,255,.15)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(sx,topY-th);ctx.lineTo(sx+tw,topY);ctx.lineTo(sx,topY+th);ctx.lineTo(sx-tw,topY);ctx.closePath();ctx.stroke();});
     ctx.restore();return 'Prototipagem 3D — maquete em construção';
   }
-  const campLines=[['OBJETIVO','Lançar a nova coleção cápsula'],['PÚBLICO','25–40, criativos, mobile-first'],['MENSAGEM','Menos é mais. Feito pra durar.'],['CANAIS','Reels · Stories · E-mail'],['CTA','Garanta o seu — link na bio']];
+  const campaignPT=[['OBJETIVO','Lançar a nova coleção cápsula'],['PÚBLICO','25–40, criativos, mobile-first'],['MENSAGEM','Menos é mais. Feito pra durar.'],['CANAIS','Reels · Stories · E-mail'],['CTA','Garanta o seu — link na bio']];
+  const campaignEN = [
+    ['GOAL','Launch the capsule collection'],
+    ['AUDIENCE','Creatives aged 25–40'],
+    ['MESSAGE','Less is more. Made to last.'],
+    ['CHANNELS','Reels · Stories · Email'],
+    ['CTA','Shop now · Link in bio']
+  ];
   function sCampaign(p,c1,c2,now){
+    const campLines = english ? campaignEN : campaignPT;
     const bw=W*0.7,bh=H*0.6,bx=(W-bw)/2,by=(H-bh)/2;
     ctx.save();ctx.globalAlpha=env(p);
     ctx.fillStyle='rgba(255,255,255,.06)';rr(bx,by,bw,bh,12);ctx.fill();
     ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=1;ctx.stroke();
     ctx.textAlign='left';ctx.textBaseline='alphabetic';
-    ctx.fillStyle=c1;ctx.font='800 13px Inter,Arial,sans-serif';ctx.fillText('CAMPANHA · LANÇAMENTO',bx+16,by+26);
+    ctx.fillStyle=c1;ctx.font='800 13px Inter,Arial,sans-serif';ctx.fillText(english ? 'CAMPAIGN · LAUNCH' : 'CAMPANHA · LANÇAMENTO',bx+16,by+26,bw-32);
     ctx.strokeStyle='rgba(255,255,255,.12)';ctx.beginPath();ctx.moveTo(bx+16,by+36);ctx.lineTo(bx+bw-16,by+36);ctx.stroke();
     let total=0;campLines.forEach(l=>total+=l[0].length+l[1].length);
     const shown=Math.floor(easeOut(p)*total*1.05);let used=0,yy=by+58;
@@ -884,8 +971,8 @@
       ctx.fillStyle=hex(c2,.95);ctx.font='700 11px Inter,Arial,sans-serif';ctx.fillText(k.slice(0,kShown),bx+16,yy);
       const vShown=Math.max(0,Math.min(v.length,shown-used));used+=v.length;
       ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='400 13px Inter,Arial,sans-serif';
-      if(kShown>=k.length)ctx.fillText(v.slice(0,vShown),bx+16,yy+16);
-      if(shown>=used-v.length&&shown<used){const cw=ctx.measureText(v.slice(0,vShown)).width;if(Math.floor(now/400)%2===0){ctx.fillStyle='#fff';ctx.fillRect(bx+17+cw,yy+6,2,12);}}
+      if(kShown>=k.length)ctx.fillText(v.slice(0,vShown),bx+16,yy+16,bw-32);
+      if(shown>=used-v.length&&shown<used){const cw=Math.min(bw-32,ctx.measureText(v.slice(0,vShown)).width);if(Math.floor(now/400)%2===0){ctx.fillStyle='#fff';ctx.fillRect(bx+17+cw,yy+6,2,12);}}
       yy+=42;}
     ctx.restore();return 'Campanhas — roteiro sendo escrito';
   }
@@ -907,12 +994,12 @@
   }
   const scenes=[
     {fn:sBranding,c1:'#ff4ecd',c2:'#8b5cff',name:'Branding'},
-    {fn:sSites,c1:'#37e6ff',c2:'#5c7bff',name:'Sites'},
+    {fn:sSites,c1:'#37e6ff',c2:'#5c7bff',name:'Sites',en:'Websites'},
     {fn:sApps,c1:'#37e6ff',c2:'#ff4ecd',name:'Apps'},
-    {fn:sVideo,c1:'#a24bff',c2:'#ff4ecd',name:'Vídeo'},
+    {fn:sVideo,c1:'#a24bff',c2:'#ff4ecd',name:'Vídeo',en:'Video'},
     {fn:sSocial,c1:'#ff4e7d',c2:'#8b5cff',name:'Social'},
-    {fn:s3D,c1:'#8b5cff',c2:'#37e6ff',name:'3D'},
-    {fn:sCampaign,c1:'#ffd479',c2:'#ff7a59',name:'Campanhas'}
+    {fn:s3D,c1:'#8b5cff',c2:'#37e6ff',name:'3D',en:'3D Prototyping'},
+    {fn:sCampaign,c1:'#ffd479',c2:'#ff7a59',name:'Campanhas',en:'Campaigns'}
   ];
   const N=scenes.length,DUR=4.4,TOTAL=N*DUR;
   scenes.forEach(()=>{const b=document.createElement('b');dotsEl.appendChild(b);});
@@ -923,9 +1010,11 @@
     const t=((now-t0)/1000)%TOTAL,idx=((Math.floor(t/DUR)%N)+N)%N,p=(t%DUR)/DUR,sc=scenes[idx]||scenes[0];
     bg(now,sc.c1,sc.c2);
     let sub='';try{sub=sc.fn(p,sc.c1,sc.c2,now);}catch(e){}
-    label(sc.name,sc.c1);
+    const caption = english ? (sc.en || sc.name) : (sub ? sub.split(' — ')[0] : sc.name);
+    label(english ? (sc.en || sc.name) : sc.name,sc.c1);
+    if(subEl && subEl.textContent !== caption) subEl.textContent = caption;
     const vg=ctx.createRadialGradient(W/2,H*0.45,H*0.2,W/2,H*0.5,H*0.85);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.48)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
-    if(idx!==prevIdx){prevIdx=idx;if(subEl&&sub)subEl.textContent=sub.split(' — ')[0];dots.forEach((d,i)=>d.classList.toggle('on',i===idx));}
+    if(idx!==prevIdx){prevIdx=idx;dots.forEach((d,i)=>d.classList.toggle('on',i===idx));}
     if(tcEl){const s=Math.floor(t);tcEl.textContent='00:'+String(s).padStart(2,'0');}
     requestAnimationFrame(frame);
   }
@@ -935,11 +1024,17 @@
 /* ---------- Nav + burger ---------- */
 const nav=document.getElementById('nav'),links=document.getElementById('navLinks'),burger=document.getElementById('burger');
 addEventListener('scroll',()=>{nav.classList.toggle('scrolled',scrollY>40);});
-burger.addEventListener('click',()=>{links.classList.toggle('open');
-  [...burger.children].forEach((s,i)=>{s.style.transform=links.classList.contains('open')?
-    (i===0?'rotate(45deg) translate(5px,5px)':i===1?'scaleX(0)':'rotate(-45deg) translate(5px,-5px)'):'';});});
-links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');
-  [...burger.children].forEach(s=>s.style.transform='');}));
+function toggleMenu(open){
+  links.classList.toggle('open',open);
+  burger.setAttribute('aria-expanded',String(open));
+  [...burger.children].forEach((s,i)=>{s.style.transform=open?
+    (i===0?'rotate(45deg) translate(5px,5px)':i===1?'scaleX(0)':'rotate(-45deg) translate(5px,-5px)'):'';});
+}
+burger.addEventListener('click',()=>toggleMenu(!links.classList.contains('open')));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && links.classList.contains('open')){toggleMenu(false);burger.focus();}
+});
 
 /* ---------- Reveal on scroll ---------- */
 const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.14});
@@ -990,25 +1085,37 @@ document.querySelectorAll('.svc').forEach(s=>s.addEventListener('mousemove',e=>{
 document.querySelectorAll('#chips .chip').forEach(c=>c.addEventListener('click',()=>c.classList.toggle('on')));
 
 /* ---------- Form -> mailto ---------- */
-document.getElementById('submitBtn').addEventListener('click',()=>{
-  const nome=document.getElementById('nome').value.trim();
-  const email=document.getElementById('email').value.trim();
-  const msg=document.getElementById('msg').value.trim();
-  const note=document.getElementById('formNote');
-  if(!nome||!email||!msg){note.textContent='Preencha nome, e-mail e mensagem, por favor.';note.style.color='#ff6b8a';return;}
-  const svc=[...document.querySelectorAll('#chips .chip.on')].map(c=>c.textContent).join(', ')||'—';
-  const body=`Nome: ${nome}%0D%0AE-mail: ${email}%0D%0AServiços: ${svc}%0D%0A%0D%0A${msg}`;
-  window.location.href=`mailto:mbrgprodutosltda@gmail.com?subject=Novo projeto — ${encodeURIComponent(nome)}&body=${body}`;
-  note.textContent='Abrindo seu e-mail...';note.style.color='var(--violet)';
+const contactForm = document.getElementById('contactForm');
+contactForm.addEventListener('submit', event => {
+  event.preventDefault();
+  const name = document.getElementById('nome').value.trim();
+  const email = document.getElementById('email');
+  const message = document.getElementById('msg').value.trim();
+  const services = [...document.querySelectorAll('#chips .chip.on')].map(c => c.textContent).join(', ') || '—';
+  if (!name || !email.value.trim() || !message || !email.validity.valid) {
+    formNote.textContent = english
+      ? 'Please enter your name, a valid email address, and a message.'
+      : 'Preencha nome, e-mail válido e mensagem, por favor.';
+    formNote.style.color = '#ff6b8a';
+    return;
+  }
+  const subject = (english ? 'New project' : 'Novo projeto') + ' — ' + name;
+  const body = [
+    (english ? 'Name' : 'Nome') + ': ' + name,
+    (english ? 'Email' : 'E-mail') + ': ' + email.value.trim(),
+    (english ? 'Services' : 'Serviços') + ': ' + services,
+    '', message
+  ].join('\r\n');
+  const recipient = document.querySelector('.contact-info .mail').href;
+  window.location.href = recipient + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  formNote.textContent = english ? 'Opening your email app…' : 'Abrindo seu e-mail...';
+  formNote.style.color = 'var(--violet)';
 });
 
 /* ---------- Hero parallax ---------- */
 addEventListener('scroll',()=>{const y=scrollY;const h1=document.querySelector('.hero h1');
   if(h1&&y<innerHeight)h1.style.transform=`translateY(${y*.15}px)`;});
 </script>
-<a class="wa-fab" href="https://wa.me/5541999048223?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="currentColor" d="M16 .6C7.5.6.6 7.5.6 16c0 2.8.7 5.4 2.1 7.8L.5 31.5l7.9-2.1c2.3 1.3 4.9 2 7.6 2 8.5 0 15.4-6.9 15.4-15.4S24.5.6 16 .6zm0 28.2c-2.5 0-4.8-.7-6.8-1.9l-.5-.3-4.7 1.2 1.3-4.6-.3-.5a12.7 12.7 0 01-2-6.8C3.2 8.9 9 3.1 16 3.1S28.9 8.9 28.9 16 23.1 28.8 16 28.8zm7.1-9.6c-.4-.2-2.3-1.1-2.6-1.3-.4-.1-.6-.2-.9.2-.3.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1-2.3-1.1-3.8-2-5.3-4.6-.4-.7.4-.6 1.1-2.1.1-.2.1-.4 0-.6-.1-.2-.9-2.1-1.2-2.9-.3-.7-.6-.6-.9-.6h-.7c-.2 0-.6.1-1 .5-.3.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.9c.2.2 2.6 4 6.3 5.6 2.4 1 3.3 1.1 4.5.9.7-.1 2.3-.9 2.6-1.9.3-.9.3-1.7.2-1.9-.1-.1-.3-.2-.7-.4z"/></svg>
-</a>
 <script>setTimeout(function(){var p=document.getElementById("preloader");if(p)p.classList.add("done");},2800);</script>
 </body>
 </html>
